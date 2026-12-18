@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quran (কুরআন)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="light">
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo-badge">ق</div>
+      <div>
+        <h1>কুরআন <span class="sub">Quran</span></h1>
+        <p class="tagline">শব্দে শব্দে বাংলা ও মূলধাতু গবেষণা</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" title="Dark/Light Mode">🌙</button>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <button class="nav-btn active" data-tab="surahs">সুরা</button>
+    <button class="nav-btn" data-tab="reader">পাঠ</button>
+    <button class="nav-btn" data-tab="roots">মূলধাতু</button>
+    <button class="nav-btn" data-tab="bookmarks">বুকমার্ক</button>
+    <button class="nav-btn" data-tab="settings">সেটিংস</button>
+  </nav>
+
+  <main id="appMain">
+    <!-- Surah List View -->
+    <section id="tab-surahs" class="tab-panel active">
+      <div class="search-box">
+        <input id="surahSearch" type="text" placeholder="সুরা খুঁজুন (নাম বা নম্বর)..." />
+      </div>
+      <div id="surahList" class="surah-grid"></div>
+    </section>
+
+    <!-- Reader View -->
+    <section id="tab-reader" class="tab-panel">
+      <div class="reader-toolbar">
+        <button id="backToSurahs" class="pill-btn">← সব সুরা</button>
+        <div id="currentSurahTitle" class="current-surah">সূরা আল-ফাতিহা (১)</div>
+        <div class="font-controls">
+          <button id="arDec" class="mini-btn">ع-</button>
+          <button id="arInc" class="mini-btn">ع+</button>
+        </div>
+      </div>
+      <div id="ayahList" class="ayah-list"></div>
+    </section>
+
+    <!-- Roots View -->
+    <section id="tab-roots" class="tab-panel">
+      <div class="card">
+        <h3>মূলধাতু (Root) গবেষণা</h3>
+        <p class="muted">শব্দ কার্ডে ট্যাপ করে বা নিচে আরবি মূলধাতু লিখে কুরআনের অন্যান্য আয়াতে ব্যবহার দেখুন।</p>
+        <input id="rootSearchInput" type="text" placeholder="উদাহরণ: ر ح م বা ح م د" />
+        <div id="rootResults" class="root-results"></div>
+      </div>
+    </section>
+
+    <!-- Bookmarks View -->
+    <section id="tab-bookmarks" class="tab-panel">
+      <div class="card">
+        <h3>বুকমার্ক ও নোট</h3>
+        <p class="muted">আপনার সংরক্ষিত আয়াত ও গবেষণামূলক নোট এখানে দেখা যাবে।</p>
+        <div id="bookmarkList"></div>
+      </div>
+    </section>
+
+    <!-- Settings View -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card settings-card">
+        <h3>সেটিংস</h3>
+        <div class="setting-row">
+          <span>শুরুতে "Salamun Alaikum" সালাম</span>
+          <input type="checkbox" id="greetingToggle" checked />
+        </div>
+        <div class="setting-row">
+          <span>ইন্টারফেস ভাষা</span>
+          <select id="uiLangSelect">
+            <option value="bn">বাংলা (Default)</option>
+            <option value="as">অসমীয়া (Assamese)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>ব্যাকআপ / রিস্টোর</span>
+          <div class="btn-group">
+            <button id="exportBackupBtn" class="pill-btn">Export JSON</button>
+            <button id="importBackupBtn" class="pill-btn gold">Import JSON</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="editModalTitle">সম্পাদনা করুন</h3>
+        <button id="closeEditModal" class="icon-btn">✕</button>
+      </div>
+      <div id="editArabicPreview" class="arabic-preview" dir="rtl"></div>
+      <label>বাংলা উচ্চারণ</label>
+      <input id="editPronunciation" type="text" />
+      <label>বাংলা অর্থ</label>
+      <textarea id="editMeaning" rows="3"></textarea>
+      <label>ব্যক্তিগত গবেষণা নোট</label>
+      <textarea id="editNote" rows="2"></textarea>
+      <div class="modal-actions">
+        <button id="saveEditBtn" class="pill-btn primary">সংরক্ষণ করুন ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
